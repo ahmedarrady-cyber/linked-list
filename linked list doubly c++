@@ -1,0 +1,302 @@
+#include <iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int value;
+    Node* next;
+    Node* prev;
+};
+
+void AddNodeAtBeginning(Node*& head, int value)
+{
+    Node* NewNode = new Node;
+
+    NewNode->value = value;
+    NewNode->next = head;
+    NewNode->prev = NULL;
+    
+    if (head != NULL)
+    {
+        head->prev = NewNode;
+    }
+
+    head = NewNode;
+}
+
+void InsertingAtBeginning(Node*& head, int value)
+{
+    Node* newNode = new Node;
+
+    newNode->value = value;
+    newNode->next = head;
+    newNode->prev = NULL;
+
+    if (head != NULL)
+    {
+        head->prev = newNode;
+    }
+
+    head = newNode;
+
+}
+
+void PrintNode(const Node* head)
+{
+
+    if (head == NULL)
+    {
+        cout << "NULL" << endl;
+        return;
+    }
+
+    if (head->prev != NULL)
+    {
+        cout << head->prev->value;
+    }
+    else
+    {
+        cout << "NULL";
+    }
+
+    cout << " <--> ";
+    cout << head->value;
+    cout << " <--> ";
+    if (head->next != NULL)
+    {
+        cout << head->next->value;
+    }
+    else
+    {
+        cout << "NULL";
+    }
+    cout << "\n";
+}
+
+void PrintDetailsNode(Node* head)
+{
+    cout << "\n";
+    cout << "\nNode Details Content:" << endl;
+    while (head != NULL)
+    {
+        PrintNode(head);
+        head = head->next;
+    }
+}
+
+void PrintList(Node* head)
+{
+    cout << "\nCurrent list:\n";
+    if (head != NULL)
+        cout << "NULL <--> ";
+
+    while (head != NULL)
+    {
+        cout  << head->value << " <--> ";
+        head = head->next;
+    }
+
+    if (head == NULL)
+    {
+        cout << "NULL";
+    }
+
+}
+
+Node* FindNode(Node* head,int value)
+{
+
+    while (head != NULL && head->value != value) 
+    {
+        head = head->next;
+    }
+    
+    // if it's equals null this mean we reach to null and not found
+    return head;
+}
+
+void InsertNodeAfter(Node* prev_node, int value)
+{
+    if (prev_node == NULL)
+    {
+        return;
+    }
+
+    Node* newNode = new Node;
+
+    newNode->value = value;
+    newNode->next = prev_node->next;
+    newNode->prev = prev_node;
+
+    if (prev_node->next != NULL)
+    {
+        prev_node->next->prev = newNode;
+    }
+
+    prev_node->next = newNode;
+}
+
+void InsertAtEnd(Node*& head, int value)
+{
+    Node* newnode = new Node;
+    newnode->value = value;
+    newnode->next = nullptr;
+
+    if (head == nullptr)
+    {
+        newnode->prev = nullptr;
+        head = newnode;
+        return;
+    }
+
+    Node* current = head;
+    while (current->next != nullptr)
+    {
+        current = current->next;
+    }
+
+    current->next = newnode;
+    newnode->prev = current;
+
+}
+
+void DeleteNode(Node* &head,Node* &NodeToDelete)
+{
+    // case head it's only in list
+    // case if we out loop and not found
+    // case if we fount in first node and not have before or after
+    // case if head is not have adress -
+
+    if (head == nullptr || NodeToDelete == nullptr)
+    {
+        return;
+    }
+
+    if (head == NodeToDelete)
+    {
+        head = head->next;
+    }
+
+    // we here in current node
+    if (NodeToDelete->next != nullptr)
+    {
+        NodeToDelete->next->prev = NodeToDelete->prev;
+    }
+
+    // null 1 2 null
+    if (NodeToDelete->prev != nullptr)
+    {
+        NodeToDelete->prev->next = NodeToDelete->next;
+    }
+
+    delete NodeToDelete;
+    NodeToDelete = nullptr;
+}
+
+void deletenode(Node*& head, Node*& DeletedNode)
+{
+    if (head == NULL || DeletedNode == nullptr)
+    {
+        return;
+    }
+
+
+    if (head == DeletedNode)
+    {
+        head = head->next;
+    }
+
+    if (DeletedNode->next != NULL)
+    {
+        DeletedNode->next->prev = DeletedNode->prev;
+    }
+
+    if (DeletedNode->prev != nullptr)
+    {
+        DeletedNode->prev->next = DeletedNode->next;
+    }
+
+    delete DeletedNode;
+    DeletedNode = nullptr;
+
+}
+
+void DeleteLastNode(Node* &head)
+{
+    if (head == NULL)
+    {
+        return;
+    }
+
+    if (head->next == NULL)
+    {
+        delete head;
+        head = NULL;
+        return;
+    }
+
+    Node* beforeLastNode = head;
+
+    while (beforeLastNode->next->next != nullptr)
+    {
+        beforeLastNode = beforeLastNode->next;
+    }
+
+    Node* temp = beforeLastNode->next;
+    beforeLastNode->next = nullptr;
+    delete temp;
+}
+
+void DeleteFirstNode(Node*& head)
+{
+    // time complixty O(1) constant
+    if (head == NULL)
+    {
+        return;
+    }
+
+    Node* old_node = head;
+
+    head = head->next;
+
+    if (head != NULL)
+    {
+        head->prev = NULL;
+    }
+
+    delete old_node;
+}
+
+
+int main()
+{
+   Node* head = NULL;
+
+   AddNodeAtBeginning(head, 1);
+   AddNodeAtBeginning(head, 2);
+   AddNodeAtBeginning(head, 3);
+
+   PrintList(head);
+
+   PrintDetailsNode(head);
+
+   InsertAtEnd(head, 500);
+   InsertAtEnd(head, 400);
+
+   PrintList(head);
+
+   DeleteFirstNode(head);
+   DeleteFirstNode(head);
+   DeleteFirstNode(head);
+
+   PrintList(head);
+
+   DeleteLastNode(head);
+   DeleteLastNode(head);
+   PrintList(head);
+
+
+    system("pause>0");
+    return 0;
+}
